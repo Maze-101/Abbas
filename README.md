@@ -119,13 +119,13 @@
 
         ```c
         void mark(vm_t *vm) {
-        for (size_t i = 0; i < vm->frames->count; i++) {
-            frame_t *frame = vm->frames->data[i];
-            for (size_t j = 0; j < frame->references->count; j++) {
-                object_t *obj = frame->references->data[j];
-                obj->is_marked = true;
+            for (size_t i = 0; i < vm->frames->count; i++) {
+                frame_t *frame = vm->frames->data[i];
+                for (size_t j = 0; j < frame->references->count; j++) {
+                    object_t *obj = frame->references->data[j];
+                    obj->is_marked = true;
+                }
             }
-        }
         }
         ```
 
